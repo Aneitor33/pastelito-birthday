@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelito's Royal Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&family=Dancing+Script:wght@700&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #1a1025;
+            --glass-card: rgba(46, 30, 60, 0.85);
+            --gold-elegant: #d4af37;
+            --text-light: #fdf6e3;
+            --purple-royal: #bd93f9;
+        }
+
+        body { 
+            margin: 0; padding: 0; 
+            background-color: var(--dark-bg); 
+            background-image: radial-gradient(circle at 50% 50%, #2e1a47 0%, #1a1025 100%); 
+            font-family: 'Cormorant Garamond', serif; 
+            color: var(--text-light); 
+            overflow-x: hidden; 
+            min-height: 100vh; 
+            perspective: 1000px; /* Ayuda a la renderización en Chrome */
+        }
+
+        #intro-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark-bg); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 3000; transition: opacity 1.5s ease; text-align: center; padding: 20px; }
+
+        .royal-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold-elegant); margin: 10px 0; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        .age-text { font-family: 'Great Vibes', cursive; font-size: 4rem; color: var(--text-light); display: block; }
+        #timer { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: var(--text-light); letter-spacing: 4px; margin: 20px 0; font-weight: 300; }
+        
+        .open-btn { background: transparent; border: 1px solid var(--gold-elegant); padding: 15px 40px; border-radius: 50px; color: var(--gold-elegant); cursor: pointer; font-family: 'Cormorant Garamond'; font-size: 1.5rem; transition: 0.4s; margin-top: 20px; }
+        .open-btn:hover { background: var(--gold-elegant); color: var(--dark-bg); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+        .container { max-width: 650px; width: 90%; margin: 60px auto; padding: 0 20px; display: none; position: relative; z-index: 500; }
+        .letter-content { background: var(--glass-card); padding: 60px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.2); line-height: 1.8; font-size: 1.3rem; }
+        .letter-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold-elegant); margin: 0 0 10px; text-align: center; }
+        .cute-divider { text-align: center; margin: 40px 0; color: var(--gold-elegant); font-size: 1.5rem; }
+
+        .photo-frame { border: 2px solid var(--gold-elegant); box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; margin: 30px auto; display: block; transition: transform 0.3s ease; }
+        .photo-frame:hover { transform: scale(1.05) rotate(0deg) !important; box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3); }
+        .main-photo { width: 300px; height: 300px; object-fit: cover; transform: rotate(-3deg); }
+        .gallery-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 40px 0; }
+        .gallery-photo { width: 150px; height: 150px; object-fit: cover; }
+
+        /* Estilo para la lluvia forzando visibilidad en Chrome */
+        .falling { 
+            position: fixed; 
+            top: -50px; 
+            pointer-events: none; 
+            z-index: 9999; 
+            animation: fallExclusive linear forwards; 
+            user-select: none;
+            will-change: transform; 
+        }
+        @keyframes fallExclusive { 
+            0% { transform: translateY(-50px) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); } 
+        }
+        
+        @media (max-width: 600px) { .royal-title { font-size: 3rem; } .letter-title { font-size: 3.5rem; } .letter-content { padding: 40px 20px; } .main-photo { width: 200px; height: 200px; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="https://dl.dropboxusercontent.com/scl/fi/ijo2vbwaltj905vdsqi1x/Ed-Sheeran-Perfect-Official-Music-Video-_256k.mp3?rlkey=j3clkh5slpyxtdpr8pi26uz74&st=yff9scrq&dl=1" preload="auto"></audio>
+
+    <div id="intro-overlay">
+        <div style="font-size: 60px;">🎂🎈🎁✨</div>
+        <h1 class="royal-title">Happy Birthday!</h1>
+        <span class="age-text">20 years of magic</span>
+        <div id="timer">Calculating...</div>
+        <button class="open-btn" onclick="startExperience()">Open your gift</button>
+    </div>
+
+    <div class="container" id="main">
+        <div class="letter-content">
+            <h1 class="letter-title">To my Pastelito</h1>
+            
+            <img src="https://i.imgur.com/OrMS6aW.jpeg" alt="Birthday Girl" class="photo-frame main-photo">
+
+            <p>Happy Birthday, my dear! 🎈💖✨</p>
+            <p>Today the calendar stands still—not just because it is a marked date, but because it is the day the world received an invaluable gift: your existence. I celebrate your life, your beautiful laughter, and the immense fortune of having you by my side. 🎀💗💫</p>
+            
+            <div class="gallery-container">
+                <img src="https://i.imgur.com/OrMS6aW.jpeg" alt="Moment 1" class="photo-frame gallery-photo">
+                <img src="https://i.imgur.com/0QYRBPU.jpeg" alt="Moment 2" class="photo-frame gallery-photo">
+            </div>
+
+            <p>My deepest wish for today is that you feel, in every fiber of your being, all the love that surrounds you; that you are embraced by the warmth of your family, and that every second of this day becomes a memory we treasure together, just like the bond of our friendship. 👩‍❤️‍💋‍👩💕💝</p>
+            <div class='cute-divider'>🌷 * * * 🎀</div>
+            <p style='color: var(--purple-royal); font-style: italic; text-align: center;'>✨ You are extraordinary, magical, and brilliant 💜✨</p>
+            <p>I want you to know, above any other thought, that you must never forget how incredibly important you are. Sometimes, amidst the noise of everyday life, it is easy for insecurity to cloud how extraordinary we truly are, but you, my Pastelito, are a brilliant soul filled with magic. 🌟👑💞</p>
+            
+            <p>You deserve everything pure, everything good, and everything that makes you happy in this world; you deserve to reap every drop of kindness you have sown with your essence. 🌸🎀💖</p>
+            <p>You are a fundamental part of my life. Many people are fortunate enough to know you, but I have the infinite privilege of being your friend, of knowing your soul, your dreams, and that light that is so uniquely yours. 🕯️✨🫂</p>
+            <p>I love you so much, and I want you to engrave this certainty into your heart: no matter what the future holds, you will always have a sacred, unconditional, and exclusive place in my heart. You are my safe haven, my accomplice, and my greatest joy. 💘🏠🥰</p>
+            <p>Never, for anything in the world, let that beautiful way you have of seeing life fade away. You have a way of seeing the world that transforms everything it touches, and that is why I admire and love you so much. May your light always shine brighter than the sun, and may that spark within you remain eternal. ☀️🔥🌈</p>
+            <p>Keep chasing your goals with that strength that defines you. Let nothing stop your path, and may you always have the courage needed to conquer everything you set your mind to. I will be here, by your side, being your unconditional support, your partner in adventures, and your best friend, today and every day that we have left to write together. ✍️🗺️🚀</p>
+            <p style="margin-top: 60px; text-align: center;">With all my love, ❤️<br>Chandni ✨💖</p>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            const music = document.getElementById('bg-music');
+            music.currentTime = 20;
+            music.play();
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => { document.getElementById('intro-overlay').style.display = 'none'; document.getElementById('main').style.display = 'block'; }, 1000);
+        }
+
+        // Lluvia optimizada para Chrome
+        function createFallingItem() {
+            const items = ['🎂','🎀','💖','💗','🩷','❤️','✨','💝','💕','💫','🥰','⭐','🎊','🎉','🌸','🫂'];
+            const drop = document.createElement('div');
+            drop.className = 'falling';
+            drop.innerText = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = Math.random() * 95 + 'vw';
+            drop.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            drop.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            drop.style.opacity = '0.8';
+            document.body.appendChild(drop);
+            
+            setTimeout(() => { drop.remove(); }, 11000);
+        }
+
+        setInterval(createFallingItem, 500);
+
+        const birthdayDate = new Date('2026-05-13T00:00:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = birthdayDate - now;
+            if (diff > 0) {
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('timer').innerText = `Counting down: ${d}d ${h}h ${m}m`;
+            } else {
+                document.getElementById('timer').innerText = "IT'S YOUR DAY! 🎂";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
